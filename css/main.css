@@ -1,0 +1,333 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #14301b;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, figure, blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.heading {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #0b2a14;
+}
+
+.text {
+  max-width: 620px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: #235a2c;
+  color: #ffffff;
+  font: 500 20px/1 "Jost", "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.btn:hover {
+  background: #1a4522;
+  transform: translateY(-2px);
+}
+.btn--block {
+  width: 100%;
+}
+
+.card {
+  border-top: 1px solid #0b2a14;
+  padding-top: 28px;
+  min-height: 190px;
+}
+.card__title {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+  color: #0b2a14;
+}
+.card__text {
+  margin-top: 28px;
+}
+
+.quote blockquote {
+  max-width: 400px;
+}
+.quote figcaption {
+  margin-top: 70px;
+}
+
+.field {
+  display: block;
+}
+.field__label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+.field__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #235a2c;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: #14301b;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+.field__input:focus {
+  box-shadow: 0 0 0 3px rgba(35, 90, 44, 0.25);
+}
+.field__input--area {
+  height: 115px;
+  padding-block: 14px;
+  border-radius: 28px;
+  resize: vertical;
+}
+
+.photo {
+  background-size: cover;
+  background-position: center;
+  background-color: #0b2a14;
+}
+.photo--aerial {
+  height: min(80vh, 840px);
+  background-image: linear-gradient(rgba(0, 20, 8, 0.15), rgba(0, 20, 8, 0.15)), url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80");
+}
+.photo--footer {
+  height: 220px;
+  background-image: linear-gradient(rgba(0, 12, 4, 0.55), rgba(0, 12, 4, 0.55)), url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=80");
+}
+
+.container {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: 120px;
+}
+@media (max-width: 1099px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+@media (max-width: 799px) {
+  .container {
+    padding-inline: 20px;
+  }
+}
+
+.section {
+  padding-block: 130px;
+}
+.section--cream {
+  background: #fffaf0;
+}
+.section--white {
+  background: #ffffff;
+}
+@media (max-width: 799px) {
+  .section {
+    padding-block: 80px;
+  }
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 120px;
+  color: #ffffff;
+}
+@media (max-width: 1099px) {
+  .header {
+    padding-inline: 40px;
+  }
+}
+@media (max-width: 799px) {
+  .header {
+    padding-inline: 20px;
+  }
+}
+.header__logo {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+.header__nav {
+  display: flex;
+  gap: 36px;
+  font-size: 17px;
+}
+.header__nav a {
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.header__nav a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+@media (max-width: 799px) {
+  .header__nav {
+    display: none;
+  }
+}
+
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 160px 120px 80px;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(0, 12, 4, 0.35), rgba(0, 12, 4, 0.9)), url("https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1800&q=80") center/cover;
+}
+@media (max-width: 1099px) {
+  .hero {
+    padding-inline: 40px;
+  }
+}
+@media (max-width: 799px) {
+  .hero {
+    padding-inline: 20px;
+  }
+}
+.hero__title {
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(56px, 8vw, 120px);
+  line-height: 1;
+}
+.hero__subtitle {
+  margin-top: 20px;
+  font-size: 22px;
+  opacity: 0.9;
+}
+
+.mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.mission__body {
+  padding-top: 10px;
+}
+.mission__body .btn {
+  margin-top: 60px;
+}
+@media (max-width: 1099px) {
+  .mission {
+    grid-template-columns: 1fr;
+  }
+}
+
+.process__intro .btn {
+  margin-top: 48px;
+}
+.process__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 70px 116px;
+  width: 66%;
+  margin: 30px 0 0 auto;
+}
+@media (max-width: 1099px) {
+  .process__grid {
+    width: 100%;
+    gap: 50px 40px;
+  }
+}
+@media (max-width: 799px) {
+  .process__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feedback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-top: 110px;
+}
+@media (max-width: 1099px) {
+  .feedback {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-top: 60px;
+  }
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.contact__intro .text {
+  margin-top: 40px;
+}
+@media (max-width: 1099px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+}
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+@media (max-width: 799px) {
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+}
+.form .btn {
+  margin-top: 6px;
+}
+
+.footer {
+  background: #0b2a14;
+  color: #ffffff;
+}
+.footer__copy {
+  padding: 28px 0;
+  text-align: center;
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+/*# sourceMappingURL=main.css.map */

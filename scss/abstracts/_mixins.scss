@@ -1,0 +1,15 @@
+@use 'variables' as *;
+
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+@mixin down($bp) {
+  @media (max-width: $bp - 1px) { @content; }
+}
+
+@mixin pad-x {
+  padding-inline: $gutter;
+  @include down($bp-lg) { padding-inline: $gutter-md; }
+  @include down($bp-md) { padding-inline: $gutter-sm; }
+}

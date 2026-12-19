@@ -1,0 +1,94 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: $forest;
+  color: $white;
+  font: 500 20px/1 $font-body;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+
+  &:hover { background: $forest-hover; transform: translateY(-2px); }
+
+  &--block { width: 100%; }
+}
+
+.card {
+  border-top: 1px solid $line;
+  padding-top: 28px;
+  min-height: 190px;
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1.1;
+    color: $forest-dark;
+  }
+
+  &__text { margin-top: 28px; }
+}
+
+.quote {
+  blockquote { max-width: 400px; }
+
+  figcaption { margin-top: 70px; }
+}
+
+.field {
+  display: block;
+
+  &__label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  &__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid $border;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    color: $text;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+
+    &:focus { box-shadow: 0 0 0 3px rgba($forest, 0.25); }
+
+    &--area {
+      height: 115px;
+      padding-block: 14px;
+      border-radius: 28px;
+      resize: vertical;
+    }
+  }
+}
+
+.photo {
+  background-size: cover;
+  background-position: center;
+  background-color: $forest-dark;
+
+  &--aerial {
+    height: min(80vh, 840px);
+    background-image:
+      linear-gradient(rgba(0, 20, 8, 0.15), rgba(0, 20, 8, 0.15)),
+      url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=80');
+  }
+
+  &--footer {
+    height: 220px;
+    background-image:
+      linear-gradient(rgba(0, 12, 4, 0.55), rgba(0, 12, 4, 0.55)),
+      url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1800&q=80');
+  }
+}

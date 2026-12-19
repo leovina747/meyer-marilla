@@ -1,0 +1,151 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.container {
+  width: 100%;
+  max-width: $container;
+  margin-inline: auto;
+  @include pad-x;
+}
+
+.section {
+  padding-block: 130px;
+
+  &--cream { background: $cream; }
+  &--white { background: $white; }
+
+  @include down($bp-md) { padding-block: 80px; }
+}
+
+// Header
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px $gutter;
+  color: $white;
+
+  @include down($bp-lg) { padding-inline: $gutter-md; }
+  @include down($bp-md) { padding-inline: $gutter-sm; }
+
+  &__logo {
+    font-family: $font-heading;
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  &__nav {
+    display: flex;
+    gap: 36px;
+    font-size: 17px;
+
+    a { opacity: 0.9; transition: opacity 0.2s; &:hover { opacity: 1; text-decoration: underline; } }
+
+    @include down($bp-md) { display: none; }
+  }
+}
+
+// Hero
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 160px $gutter 80px;
+  color: $white;
+  background:
+    linear-gradient(180deg, rgba(0, 12, 4, 0.35), rgba(0, 12, 4, 0.9)),
+    url('https://images.unsplash.com/photo-1425913397330-cf8af2ff40a1?auto=format&fit=crop&w=1800&q=80') center / cover;
+
+  @include down($bp-lg) { padding-inline: $gutter-md; }
+  @include down($bp-md) { padding-inline: $gutter-sm; }
+
+  &__title {
+    font-family: $font-heading;
+    font-weight: 500;
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 1;
+  }
+
+  &__subtitle { margin-top: 20px; font-size: 22px; opacity: 0.9; }
+}
+
+// Mission
+.mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+
+  &__body {
+    padding-top: 10px;
+
+    .btn { margin-top: 60px; }
+  }
+
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+
+// Process
+.process {
+  &__intro {
+    .btn { margin-top: 48px; }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 70px 116px;
+    width: 66%;
+    margin: 30px 0 0 auto;
+
+    @include down($bp-lg) { width: 100%; gap: 50px 40px; }
+    @include down($bp-md) { grid-template-columns: 1fr; }
+  }
+}
+
+// Feedback
+.feedback {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-top: 110px;
+
+  @include down($bp-lg) { grid-template-columns: 1fr; gap: 50px; margin-top: 60px; }
+}
+
+// Contact
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+
+  &__intro .text { margin-top: 40px; }
+
+  @include down($bp-lg) { grid-template-columns: 1fr; }
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+
+    @include down($bp-md) { grid-template-columns: 1fr; }
+  }
+
+  .btn { margin-top: 6px; }
+}
+
+// Footer
+.footer {
+  background: $forest-dark;
+  color: $white;
+
+  &__copy { padding: 28px 0; text-align: center; font-size: 15px; opacity: 0.8; }
+}
